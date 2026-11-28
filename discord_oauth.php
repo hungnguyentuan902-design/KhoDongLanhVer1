@@ -58,7 +58,7 @@ if ($accessToken === '') {
 
 $meResp = httpGetRaw('https://discord.com/api/users/@me', [
     'Authorization: Bearer ' . $accessToken,
-    'User-Agent: KhoDongLanh (https://khodonglanh.online, 1.0)',
+    'User-Agent: KhoDongLanh (https://khodonglanhver1-1.onrender.com/discord_oauth.php, 1.0)',
 ]);
 unset($accessToken, $tokenResp);
 
