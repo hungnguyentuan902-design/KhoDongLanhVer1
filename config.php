@@ -8,13 +8,14 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 }
 
-const DB_HOST    = '127.0.0.1';
-const DB_NAME    = 'khodonglanh_db';
-const DB_USER    = 'root';
-const DB_PASS    = '';
-const DB_CHARSET = 'utf8mb4';
+define('DB_HOST', (string)(getenv('DB_HOST') ?: '127.0.0.1'));
+define('DB_PORT', (string)(getenv('DB_PORT') ?: '3306'));
+define('DB_NAME', (string)(getenv('DB_NAME') ?: 'khodonglanh_db'));
+define('DB_USER', (string)(getenv('DB_USER') ?: 'root'));
+define('DB_PASS', (string)(getenv('DB_PASS') ?: ''));
+define('DB_CHARSET', 'utf8mb4');
 
-const SITE_BASE_URL = 'https://khodonglanh.online';
+define('SITE_BASE_URL', rtrim((string)(getenv('SITE_BASE_URL') ?: 'https://khodonglanhver1.onrender.com'), '/'));
 
 // Token & Key nguồn nhiệm vụ
 const BBMKTS_API_TOKEN        = '6a739d301ab6d72232932602';
@@ -35,7 +36,8 @@ const REWARD_STEP         = 100;
 const MAX_WITHDRAW_AMOUNT = 50000;
 const PAY_DAYS_LIMIT      = 15;
 const MIN_VERIFY_SECONDS  = 10;
-const ADMIN_ACCESS_CODE   = 'KDL_ADMIN_2026_SECRET';
+
+define('ADMIN_ACCESS_CODE', (string)(getenv('ADMIN_ACCESS_CODE') ?: 'KDL_ADMIN_2026_SECRET'));
 
 const DAILY_LIMITS = [
     'bbmkts'      => 5,
@@ -46,13 +48,12 @@ const DAILY_LIMITS = [
     'pcs_hienthi' => 2,
 ];
 
-// Discord OAuth2 & khóa mã hóa token (đổi thành chuỗi bí mật riêng trước khi chạy thật)
-const DISCORD_CLIENT_ID     = 'YOUR_DISCORD_CLIENT_ID';
-const DISCORD_CLIENT_SECRET = 'YOUR_DISCORD_CLIENT_SECRET';
-const DISCORD_REDIRECT_URI  = SITE_BASE_URL . '/discord_oauth.php';
+define('DISCORD_CLIENT_ID', (string)(getenv('DISCORD_CLIENT_ID') ?: 'YOUR_DISCORD_CLIENT_ID'));
+define('DISCORD_CLIENT_SECRET', (string)(getenv('DISCORD_CLIENT_SECRET') ?: 'YOUR_DISCORD_CLIENT_SECRET'));
+define('DISCORD_REDIRECT_URI', SITE_BASE_URL . '/discord_oauth.php');
 
-const TOKEN_HASH_KEY = 'kdl_hmac_secret_change_me_2026_x9z4';
-const TOKEN_ENC_KEY  = 'kdl_aes_secret_change_me_2026_m7q2';
+define('TOKEN_HASH_KEY', (string)(getenv('TOKEN_HASH_KEY') ?: 'kdl_hmac_secret_change_me_2026_x9z4'));
+define('TOKEN_ENC_KEY', (string)(getenv('TOKEN_ENC_KEY') ?: 'kdl_aes_secret_change_me_2026_m7q2'));
 
 function getPDO(): PDO
 {
@@ -60,7 +61,7 @@ function getPDO(): PDO
     if ($pdo instanceof PDO) {
         return $pdo;
     }
-    $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', DB_HOST, DB_NAME, DB_CHARSET);
+    $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', DB_HOST, DB_PORT, DB_NAME, DB_CHARSET);
     $pdo = new PDO($dsn, DB_USER, DB_PASS, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
