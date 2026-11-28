@@ -104,7 +104,9 @@ $withdrawList = [];
                  FROM withdraws w JOIN users u ON u.id = w.user_id
                  ORDER BY FIELD(w.status, 'pending', 'paid', 'rejected'), w.id DESC LIMIT 30"
             )->fetchAll();
-
+        }
+?>
+            
 <!DOCTYPE html>
 <html lang="vi" class="dark">
 <head>
