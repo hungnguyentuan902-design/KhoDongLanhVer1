@@ -92,20 +92,19 @@ unset($_SESSION['flash_success'], $_SESSION['flash_error']);
 
 $pendingList = [];
 $withdrawList = [];
-
 if ($isAdmin) {
-    $pendingList = $pdo->query(
-        'SELECT p.id, u.username, p.alias_code, p.reward, p.status, p.unlock_at
-         FROM pending_rewards p JOIN users u ON u.id = p.user_id
-         ORDER BY FIELD(p.status, "pending_approval", "approved", "rejected"), p.id DESC LI
-    )->fetchAll();
+            $pendingList = $pdo->query(
+                'SELECT p.id, u.username, p.alias_code, p.reward, p.status, p.unlock_at
+                 FROM pending_rewards p JOIN users u ON u.id = p.user_id
+                 ORDER BY FIELD(p.status, \'pending_approval\', \'approved\', \'rejected\'), p.id DESC LIMIT 30'
+            )->fetchAll();
 
-    $withdrawList = $pdo->query(
-        'SELECT w.id, u.username, w.method, w.account_info, w.amount, w.status, w.pay_deadline
-         FROM withdraws w JOIN users u ON u.id = w.user_id
-         ORDER BY FIELD(w.status, "pending", "paid", "rejected"), w.id DESC LIMIT 30'
-    )->fetchAll();
-}
+            $withdrawList = $pdo->query(
+                'SELECT w.id, u.username, w.method, w.account_info, w.amount, w.status, w.pay_deadline
+                 FROM withdraws w JOIN users u ON u.id = w.user_id
+                 ORDER BY FIELD(w.status, \'pending\', \'paid\', \'rejected\'), w.id DESC LIMIT 30'
+            )->fetchAll();
+
 ?>
 <!DOCTYPE html>
 <html lang="vi" class="dark">
