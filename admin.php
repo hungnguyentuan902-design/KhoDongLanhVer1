@@ -97,7 +97,7 @@ if ($isAdmin) {
     $pendingList = $pdo->query(
         'SELECT p.id, u.username, p.alias_code, p.reward, p.status, p.unlock_at
          FROM pending_rewards p JOIN users u ON u.id = p.user_id
-         ORDER BY FIELD(p.status, "pending_approval", "approved", "rejected"), p.id DESC LIMIT 30'
+         ORDER BY FIELD(p.status, "pending_approval", "approved", "rejected"), p.id DESC LI
     )->fetchAll();
 
     $withdrawList = $pdo->query(
